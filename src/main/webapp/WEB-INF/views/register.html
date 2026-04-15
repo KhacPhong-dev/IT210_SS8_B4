@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+</head>
+<body>
+
+<h2>Form đăng ký</h2>
+
+<form th:action="@{/register}" th:object="${user}" method="post">
+
+    <div>
+        <label>Username:</label>
+        <input type="text" th:field="*{username}" />
+        <p th:if="${#fields.hasErrors('username')}"
+           th:errors="*{username}" style="color:red;"></p>
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <input type="password" th:field="*{password}" />
+        <p th:if="${#fields.hasErrors('password')}"
+           th:errors="*{password}" style="color:red;"></p>
+    </div>
+
+    <div>
+        <label>Confirm Password:</label>
+        <input type="password" th:field="*{confirmPassword}" />
+        <p th:if="${#fields.hasErrors('confirmPassword')}"
+           th:errors="*{confirmPassword}" style="color:red;"></p>
+    </div>
+
+    <!-- lỗi class-level -->
+    <p th:if="${#fields.hasGlobalErrors()}"
+       th:each="err : ${#fields.globalErrors()}"
+       th:text="${err}"
+       style="color:red;"></p>
+    <button type="submit">Đăng ký</button>
+
+</form>
+
+</body>
+</html>
